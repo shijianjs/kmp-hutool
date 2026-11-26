@@ -51,7 +51,7 @@ internal open class ResultPage : DemoPage() {
             // One card per call, laid out by the grid: a call and its value are two lines of the same
             // box, so the eye reads pairs instead of two columns that happen to line up.
             val cards = section.rows.map { entry ->
-                exampleBox(null, codeText(entry.call), paragraph(entry.value))
+                exampleBox(null, codeText(entry.call), paragraph().apply { textContent = entry.value })
             }
             block.body.append(Grid.NAME { show(240); add(*cards.toTypedArray()) })
             body.append(block.root)
