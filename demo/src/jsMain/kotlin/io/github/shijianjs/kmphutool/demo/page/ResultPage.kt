@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -51,7 +51,7 @@ internal open class ResultPage : DemoPage() {
             // One card per call, laid out by the grid: a call and its value are two lines of the same
             // box, so the eye reads pairs instead of two columns that happen to line up.
             val cards = section.rows.map { entry ->
-                exampleBox(null, codeText(entry.call), paragraph().apply { textContent = entry.value })
+                ExampleBox.NAME { add(codeText(entry.call), paragraph().apply { textContent = entry.value }) }
             }
             block.body.append(Grid.NAME { show(240); add(*cards.toTypedArray()) })
             body.append(block.root)
