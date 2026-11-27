@@ -7,7 +7,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class CollectionPage : ResultPage() {
@@ -28,6 +29,7 @@ internal class CollectionPage : ResultPage() {
             ),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Collections",
             summary = "Joining, de-duplicating and partitioning lists — the operations that live on CollUtil " +
                 "upstream and on Kotlin's own collection API here.",
@@ -40,6 +42,7 @@ internal class CollectionPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "集合",
             summary = "拼接、去重、切分列表 —— 这些上游在 CollUtil 上，这里一部分直接落在 Kotlin 自己的集合 API 上。",
             sections = listOf(
@@ -50,6 +53,6 @@ internal class CollectionPage : ResultPage() {
                 ),
             ),
         )
-        private val collectionTexts = resultTexts(english, chinese)
+        private val collectionTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

@@ -13,42 +13,71 @@ import io.github.shijianjs.ktjs.demo.nav.Entry
 import io.github.shijianjs.ktjs.demo.nav.Group
 import io.github.shijianjs.ktjs.dom.element.invoke
 
-/** The upstream Hutool release this port follows; the navbar shows it under the site name. */
-const val SITE_VERSION: String = "5.8.48"
-
-/** The documentation site. */
-const val DOCS_URL: String = "https://shijianjs.github.io/kmp-hutool/"
-
-/** Dokka reference assembled by pagesSite next to the demo. */
-const val API_URL: String = "https://shijianjs.github.io/kmp-hutool/api/"
-
-/** Source repository, linked from the navbar's link menu. */
-const val SOURCE_URL: String = "https://github.com/shijianjs/kmp-hutool"
-
-internal val START: Group = Group("start", "lucide:sparkles")
-
-internal val TEXT: Group = Group("text", "lucide:type")
-
-internal val DATA: Group = Group("data", "lucide:database")
-
-internal val CHINA: Group = Group("china", "lucide:id-card")
-
-internal val CRYPTO: Group = Group("crypto", "lucide:shield-check")
-
 /**
- * The site: one entry per page, and one page per family of utilities.
+ * The site: one entry per page, and one page per family of utilities — plus where it is published.
  *
- * Adding a page means adding one entry here and its titles in [siteTexts].
+ * Adding a page means adding one entry here and its titles in `SiteTexts`; a route id is written once,
+ * in [Pages], and both the menu and the copy tables read it from there.
  */
-fun siteMenu(): DemoMenu = DemoMenu(
-    listOf(
-        Entry("overview", START) { OverviewPage.NAME() },
-        Entry("text", TEXT) { TextPage.NAME() },
-        Entry("number", TEXT) { NumberPage.NAME() },
-        Entry("collection", TEXT) { CollectionPage.NAME() },
-        Entry("encoding", DATA) { EncodingPage.NAME() },
-        Entry("dates", DATA) { DatesPage.NAME() },
-        Entry("china", CHINA) { ChinaPage.NAME() },
-        Entry("hashes", CRYPTO) { HashesPage.NAME() },
-    ),
-)
+internal object SiteMenu {
+
+    /** The upstream Hutool release this port follows; the navbar shows it under the site name. */
+    const val VERSION: String = "5.8.48"
+
+    /** The documentation site. */
+    const val DOCS_URL: String = "https://shijianjs.github.io/kmp-hutool/"
+
+    /** Dokka reference assembled by pagesSite next to the demo. */
+    const val API_URL: String = "https://shijianjs.github.io/kmp-hutool/api/"
+
+    /** Source repository, linked from the navbar's link menu. */
+    const val SOURCE_URL: String = "https://github.com/shijianjs/kmp-hutool"
+
+    /** The drawer's groups; ids are also the keys of `SiteTexts.groupTitles`. */
+    object Groups {
+        const val START: String = "start"
+        const val TEXT: String = "text"
+        const val DATA: String = "data"
+        const val CHINA: String = "china"
+        const val CRYPTO: String = "crypto"
+    }
+
+    /** The routes; ids are also the keys of `SiteTexts.pageTitles`. */
+    object Pages {
+        const val OVERVIEW: String = "overview"
+        const val TEXT: String = "text"
+        const val NUMBER: String = "number"
+        const val COLLECTION: String = "collection"
+        const val ENCODING: String = "encoding"
+        const val DATES: String = "dates"
+        const val CHINA: String = "china"
+        const val HASHES: String = "hashes"
+    }
+
+    /**
+     * One `Group` instance per group, shared by every entry in it: `DemoMenu` groups entries by the
+     * identity of their `Group`, so a second equal-looking instance would show up as another section.
+     */
+    private val start: Group = Group(Groups.START, "lucide:sparkles")
+
+    private val text: Group = Group(Groups.TEXT, "lucide:type")
+
+    private val data: Group = Group(Groups.DATA, "lucide:database")
+
+    private val china: Group = Group(Groups.CHINA, "lucide:id-card")
+
+    private val crypto: Group = Group(Groups.CRYPTO, "lucide:shield-check")
+
+    val menu: DemoMenu = DemoMenu(
+        listOf(
+            Entry(Pages.OVERVIEW, start) { OverviewPage.NAME() },
+            Entry(Pages.TEXT, text) { TextPage.NAME() },
+            Entry(Pages.NUMBER, text) { NumberPage.NAME() },
+            Entry(Pages.COLLECTION, text) { CollectionPage.NAME() },
+            Entry(Pages.ENCODING, data) { EncodingPage.NAME() },
+            Entry(Pages.DATES, data) { DatesPage.NAME() },
+            Entry(Pages.CHINA, china) { ChinaPage.NAME() },
+            Entry(Pages.HASHES, crypto) { HashesPage.NAME() },
+        ),
+    )
+}

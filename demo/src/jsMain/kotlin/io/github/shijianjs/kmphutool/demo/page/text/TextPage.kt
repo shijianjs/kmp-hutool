@@ -9,7 +9,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class TextPage : ResultPage() {
@@ -28,6 +29,7 @@ internal class TextPage : ResultPage() {
             ResultRow("ReUtil.replaceAll(\"\\\\d+\", \"a1b2c3\", \"#\")", ReUtil.replaceAll("\\d+", "a1b2c3", "#")),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Strings",
             summary = "Formatting, splitting and replacing, as Hutool's StrUtil, StrFormatter and ReUtil do them.",
             sections = listOf(
@@ -39,6 +41,7 @@ internal class TextPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "字符串",
             summary = "格式化、切分与替换，对应 Hutool 的 StrUtil、StrFormatter 与 ReUtil。",
             sections = listOf(
@@ -49,6 +52,6 @@ internal class TextPage : ResultPage() {
                 ),
             ),
         )
-        private val textTexts = resultTexts(english, chinese)
+        private val textTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

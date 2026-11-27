@@ -10,7 +10,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class DatesPage : ResultPage() {
@@ -34,6 +35,7 @@ internal class DatesPage : ResultPage() {
             ResultRow("NumberChineseFormatter.format(1234.56, …)", NumberChineseFormatter.format(1234.56, true, true)),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Dates and money",
             summary = "The lunar calendar, solar terms and festivals, durations, and amounts written in Chinese.",
             sections = listOf(
@@ -46,6 +48,7 @@ internal class DatesPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "日期与金额",
             summary = "农历、节气与节日，时长，以及用中文大写写出来的金额。",
             sections = listOf(
@@ -57,6 +60,6 @@ internal class DatesPage : ResultPage() {
                 ),
             ),
         )
-        private val datesTexts = resultTexts(english, chinese)
+        private val datesTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

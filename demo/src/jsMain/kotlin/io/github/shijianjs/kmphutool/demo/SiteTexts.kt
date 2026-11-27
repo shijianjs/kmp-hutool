@@ -1,79 +1,82 @@
 package io.github.shijianjs.kmphutool.demo
 
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.i18n.SiteTexts as Copy
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /**
- * Every string the layout and the navigation show, in English.
+ * Every string the layout and the navigation show, one copy per language.
  *
- * One object per language, declared once in [siteTexts].
+ * One object per language, declared once in [translations]; adding a language is one more entry there
+ * plus one in `LanguageState.languages`. Group and route ids come from [SiteMenu], so a menu label and
+ * a heading cannot drift apart.
  */
-private val englishSite: SiteTexts = SiteTexts(
-    siteTitle = "kmp-hutool",
-    langLabel = "English",
-    languageLabel = "Language",
-    themeLabel = "Theme",
-    docsLabel = "Docs",
-    siteDocsLabel = "Documentation",
-    apiLabel = "API reference",
-    sourceLabel = "GitHub",
-    lightLabel = "Light",
-    darkLabel = "Dark",
-    systemLabel = "Follow browser",
-    groupTitles = mapOf(
-        "start" to "Getting started",
-        "text" to "Text, numbers, collections",
-        "data" to "Encodings and dates",
-        "china" to "China helpers",
-        "crypto" to "Hashes and signing",
-    ),
-    pageTitles = mapOf(
-        "overview" to "Overview",
-        "text" to "Strings",
-        "number" to "Numbers",
-        "collection" to "Collections",
-        "encoding" to "Codes and identifiers",
-        "dates" to "Dates and money",
-        "china" to "China-specific helpers",
-        "hashes" to "Hashes and signing",
-    ),
-)
+internal object SiteTexts {
 
-private val chineseSite: SiteTexts = SiteTexts(
-    siteTitle = "kmp-hutool",
-    langLabel = "中文",
-    languageLabel = "语言",
-    themeLabel = "外观",
-    docsLabel = "文档",
-    siteDocsLabel = "使用文档",
-    apiLabel = "API 文档",
-    sourceLabel = "GitHub 仓库",
-    lightLabel = "亮色",
-    darkLabel = "暗色",
-    systemLabel = "跟随浏览器",
-    groupTitles = mapOf(
-        "start" to "开始",
-        "text" to "文本、数字、集合",
-        "data" to "编码与日期",
-        "china" to "中文工具",
-        "crypto" to "摘要与签名",
-    ),
-    pageTitles = mapOf(
-        "overview" to "概览",
-        "text" to "字符串",
-        "number" to "数字",
-        "collection" to "集合",
-        "encoding" to "编码与标识",
-        "dates" to "日期与金额",
-        "china" to "中文相关工具",
-        "hashes" to "摘要与签名",
-    ),
-)
+    private val englishSite: Copy = Copy(
+        i18nLang = Langs.EN,
+        siteTitle = "kmp-hutool",
+        langLabel = "English",
+        languageLabel = "Language",
+        themeLabel = "Theme",
+        docsLabel = "Docs",
+        siteDocsLabel = "Documentation",
+        apiLabel = "API reference",
+        sourceLabel = "GitHub",
+        lightLabel = "Light",
+        darkLabel = "Dark",
+        systemLabel = "Follow browser",
+        groupTitles = mapOf(
+            SiteMenu.Groups.START to "Getting started",
+            SiteMenu.Groups.TEXT to "Text, numbers, collections",
+            SiteMenu.Groups.DATA to "Encodings and dates",
+            SiteMenu.Groups.CHINA to "China helpers",
+            SiteMenu.Groups.CRYPTO to "Hashes and signing",
+        ),
+        pageTitles = mapOf(
+            SiteMenu.Pages.OVERVIEW to "Overview",
+            SiteMenu.Pages.TEXT to "Strings",
+            SiteMenu.Pages.NUMBER to "Numbers",
+            SiteMenu.Pages.COLLECTION to "Collections",
+            SiteMenu.Pages.ENCODING to "Codes and identifiers",
+            SiteMenu.Pages.DATES to "Dates and money",
+            SiteMenu.Pages.CHINA to "China-specific helpers",
+            SiteMenu.Pages.HASHES to "Hashes and signing",
+        ),
+    )
 
-/** The layout's strings, one entry per registered language. */
-val siteTexts: Translations<SiteTexts> = texts(
-    Langs.EN to englishSite,
-    Langs.ZH_HANS to chineseSite,
-)
+    private val chineseSite: Copy = Copy(
+        i18nLang = Langs.ZH_HANS,
+        siteTitle = "kmp-hutool",
+        langLabel = "中文",
+        languageLabel = "语言",
+        themeLabel = "外观",
+        docsLabel = "文档",
+        siteDocsLabel = "使用文档",
+        apiLabel = "API 文档",
+        sourceLabel = "GitHub 仓库",
+        lightLabel = "亮色",
+        darkLabel = "暗色",
+        systemLabel = "跟随浏览器",
+        groupTitles = mapOf(
+            SiteMenu.Groups.START to "开始",
+            SiteMenu.Groups.TEXT to "文本、数字、集合",
+            SiteMenu.Groups.DATA to "编码与日期",
+            SiteMenu.Groups.CHINA to "中文工具",
+            SiteMenu.Groups.CRYPTO to "摘要与签名",
+        ),
+        pageTitles = mapOf(
+            SiteMenu.Pages.OVERVIEW to "概览",
+            SiteMenu.Pages.TEXT to "字符串",
+            SiteMenu.Pages.NUMBER to "数字",
+            SiteMenu.Pages.COLLECTION to "集合",
+            SiteMenu.Pages.ENCODING to "编码与标识",
+            SiteMenu.Pages.DATES to "日期与金额",
+            SiteMenu.Pages.CHINA to "中文相关工具",
+            SiteMenu.Pages.HASHES to "摘要与签名",
+        ),
+    )
+
+    /** The layout's strings, one entry per registered language. */
+    val translations: Translations<Copy> = Translations(englishSite, chineseSite)
+}

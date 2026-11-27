@@ -10,7 +10,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class ChinaPage : ResultPage() {
@@ -32,6 +33,7 @@ internal class ChinaPage : ResultPage() {
             ResultRow("CreditCodeUtil.randomCreditCode()", CreditCodeUtil.randomCreditCode()),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "China-specific helpers",
             summary = "Id-card parsing, phone and bank-card masking, and the unified social credit code — the " +
                 "parts of Hutool that only make sense in mainland formats.",
@@ -45,6 +47,7 @@ internal class ChinaPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "中文相关工具",
             summary = "身份证解析、手机号与银行卡脱敏，以及统一社会信用代码 —— Hutool 里只在中国大陆格式下成立的那部分。",
             sections = listOf(
@@ -55,6 +58,6 @@ internal class ChinaPage : ResultPage() {
                 ),
             ),
         )
-        private val chinaTexts = resultTexts(english, chinese)
+        private val chinaTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

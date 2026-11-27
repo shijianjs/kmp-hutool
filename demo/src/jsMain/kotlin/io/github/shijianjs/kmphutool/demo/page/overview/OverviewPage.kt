@@ -1,61 +1,53 @@
 package io.github.shijianjs.kmphutool.demo.page.overview
 
+import io.github.shijianjs.kmphutool.demo.SiteMenu
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.kmphutool.demo.API_URL
-import io.github.shijianjs.kmphutool.demo.DOCS_URL
-import io.github.shijianjs.kmphutool.demo.SOURCE_URL
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementReferenceAdapter
 import web.html.HtmlTagName
 
 /** Landing page: what this port is, how the demo is organised, why it exists at all. */
 internal class OverviewPage : DemoPage() {
 
-    private val texts = Binder(overviewTexts)
-
     init {
-        addLink(texts.bind(anchor("", DOCS_URL, external = true), { it.docsLink }))
-        addLink(texts.bind(anchor("", API_URL, external = true), { it.apiLink }))
-        addLink(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink }))
+        overviewTexts.bind(this) { copy ->
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
 
-        val purpose = SectionBlock.NAME { show(overviewEnglish.purposeHeading) }
-        texts.bind(purpose.heading) { it.purposeHeading }
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.DOCS_URL; opensInNewTab() }) { it.docsLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.API_URL; opensInNewTab() }) { it.apiLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.SOURCE_URL; opensInNewTab() }) { it.sourceLink })
+
+        val purpose = SectionBlock.NAME { show(overviewTexts.current.purposeHeading) }
+        overviewTexts.bind(purpose.heading) { it.purposeHeading }
         // One bound <li> per bullet, so a language switch rewrites each line in place.
         val bullets = HtmlTagName.ul {
-            List(3) { index -> texts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
         }
-        purpose.body.append(texts.bind(paragraph(), { it.body }), bullets)
+        purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { it.body }, bullets)
 
-        val pages = SectionBlock.NAME { show(overviewEnglish.pagesHeading) }
-        texts.bind(pages.heading) { it.pagesHeading }
-        pages.body.append(texts.bind(paragraph(), { it.pagesBody }))
+        val pages = SectionBlock.NAME { show(overviewTexts.current.pagesHeading) }
+        overviewTexts.bind(pages.heading) { it.pagesHeading }
+        pages.body.append(overviewTexts.bind(HtmlTagName.p()) { it.pagesBody })
 
-        val platforms = SectionBlock.NAME { show(overviewEnglish.platformsHeading) }
-        texts.bind(platforms.heading) { it.platformsHeading }
-        platforms.body.append(texts.bind(paragraph(), { it.platformsBody }))
+        val platforms = SectionBlock.NAME { show(overviewTexts.current.platformsHeading) }
+        overviewTexts.bind(platforms.heading) { it.platformsHeading }
+        platforms.body.append(overviewTexts.bind(HtmlTagName.p()) { it.platformsBody })
 
         body.append(purpose.root, pages.root, platforms.root)
     }
 
-    override fun applyTranslation(lang: Lang) {
-        val current = overviewTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-    }
 
     companion object : CustomElementReferenceAdapter<OverviewPage>(OverviewPage::class.js, "hutool-overview-page") {
 
         private val overviewEnglish: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.EN,
             title = "Overview",
             summary = "A Kotlin Multiplatform port of Hutool's utility classes: the same call names, the same " +
                 "results, without a JVM underneath.",
@@ -82,6 +74,7 @@ internal class OverviewPage : DemoPage() {
                 "utilities it already knows; the pages here are that implementation running in this browser.",
         )
         private val overviewChinese: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "概览",
             summary = "Hutool 工具类的 Kotlin Multiplatform 移植：调用名一样、结果一样，底下没有 JVM。",
             docsLink = "使用文档",
@@ -103,9 +96,6 @@ internal class OverviewPage : DemoPage() {
             platformsBody = "Hutool 只发布 JVM 版本，Kotlin/JS 或 Native 构建用不了。移植是一份接口相同、" +
                 "实现独立的版本，于是共用模块可以直接调它已经熟悉的那套工具；这里的页面就是这份实现跑在当前浏览器里。",
         )
-        private val overviewTexts: Translations<OverviewTexts> = texts(
-            Langs.EN to overviewEnglish,
-            Langs.ZH_HANS to overviewChinese,
-        )
+        private val overviewTexts: Translations<OverviewTexts> = Translations(overviewEnglish, overviewChinese)
     }
 }

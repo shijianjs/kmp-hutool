@@ -11,7 +11,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class EncodingPage : ResultPage() {
@@ -36,6 +37,7 @@ internal class EncodingPage : ResultPage() {
             ),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Codes and identifiers",
             summary = "Base64, snowflake ids, a typed dictionary, combinatorics and version ordering.",
             sections = listOf(
@@ -48,6 +50,7 @@ internal class EncodingPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "编码与标识",
             summary = "Base64、雪花 id、带类型的字典、组合数，以及版本号排序。",
             sections = listOf(
@@ -59,6 +62,6 @@ internal class EncodingPage : ResultPage() {
                 ),
             ),
         )
-        private val encodingTexts = resultTexts(english, chinese)
+        private val encodingTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

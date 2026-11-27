@@ -1,6 +1,6 @@
 package io.github.shijianjs.kmphutool.demo
 
-import io.github.shijianjs.ktjs.demo.i18n.LanguageState
+import io.github.shijianjs.ktjs.dom.i18n.LanguageState
 import io.github.shijianjs.ktjs.demo.layout.DemoLayout
 import io.github.shijianjs.ktjs.demo.layout.LayoutConfig
 import io.github.shijianjs.ktjs.demo.style.Theme
@@ -28,14 +28,14 @@ fun main() {
 
     layout.mount(
         LayoutConfig(
-            menu = siteMenu(),
+            menu = SiteMenu.menu,
             language = language,
             theme = theme,
-            texts = siteTexts,
-            siteVersion = SITE_VERSION,
-            docsUrl = DOCS_URL,
-            apiUrl = API_URL,
-            sourceUrl = SOURCE_URL,
+            texts = SiteTexts.translations,
+            siteVersion = SiteMenu.VERSION,
+            docsUrl = SiteMenu.DOCS_URL,
+            apiUrl = SiteMenu.API_URL,
+            sourceUrl = SiteMenu.SOURCE_URL,
             logoSrc = "img/kmp-hutool-logo.png",
         ),
     )

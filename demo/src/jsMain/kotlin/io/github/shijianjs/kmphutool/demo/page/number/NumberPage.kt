@@ -7,7 +7,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class NumberPage : ResultPage() {
@@ -25,6 +26,7 @@ internal class NumberPage : ResultPage() {
             ResultRow("NumberUtil.ceilDiv(7, 2)", NumberUtil.ceilDiv(7, 2).toString()),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Numbers",
             summary = "Rounding, formatting and the arithmetic that avoids binary floating-point surprises.",
             sections = listOf(
@@ -37,6 +39,7 @@ internal class NumberPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "数字",
             summary = "取整、格式化，以及避开二进制浮点误差的算术运算。",
             sections = listOf(
@@ -48,6 +51,6 @@ internal class NumberPage : ResultPage() {
                 ),
             ),
         )
-        private val numberTexts = resultTexts(english, chinese)
+        private val numberTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }

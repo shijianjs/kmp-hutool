@@ -1,16 +1,13 @@
 package io.github.shijianjs.kmphutool.demo.page
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
+import io.github.shijianjs.ktjs.demo.page.ink
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import web.html.HtmlTagName
 
 /**
  * One call and its result: the expression on the left, what kmp-hutool-core returned on the right.
@@ -18,7 +15,6 @@ import io.github.shijianjs.ktjs.dom.element.invoke
  * Neither side is translated — a call reads the same in every language, and a value derived from it
  * (a hash, a formatted number) is data, not copy.
  */
-
 /**
  * Base class of the pages that are nothing but computed results.
  *
@@ -28,43 +24,34 @@ import io.github.shijianjs.ktjs.dom.element.invoke
  * that owns the route is the class that owns the DOM, the shared part is only how the results are
  * laid out.
  *
- * The values are computed once, when the page is built (they are deterministic), and a language
- * switch only rewrites the headings — the cards are left alone, which is also why switching
- * languages never re-runs a call.
+ * The values are computed once, when the page is built (they are deterministic). The title, the
+ * summary and every heading are registered on the page's own table, so a language switch rewrites
+ * those nodes in place and the cards are left alone — which is also why switching languages never
+ * re-runs a call.
  */
 internal open class ResultPage : DemoPage() {
-    private var translations: Translations<ResultTexts>? = null
-
-    private lateinit var binder: Binder<ResultTexts>
 
     /** Fills this page from [translations]: title, summary and one section per family of calls. */
     protected fun render(translations: Translations<ResultTexts>) {
-        this.translations = translations
-        binder = Binder(translations)
         body.replaceChildren()
+        translations.bind(this) { copy ->
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
 
-        val english = translations[Langs.EN]
-        english.sections.forEachIndexed { index, section ->
+        translations.current.sections.forEachIndexed { index, section ->
             val block = SectionBlock.NAME { show(section.title, section.hint) }
-            binder.bind(block.heading) { it.sections[index].title }
-            binder.bind(block.hint) { it.sections[index].hint }
+            translations.bind(block.heading) { it.sections[index].title }
+            translations.bind(block.hint) { it.sections[index].hint }
             // One card per call, laid out by the grid: a call and its value are two lines of the same
             // box, so the eye reads pairs instead of two columns that happen to line up.
             val cards = section.rows.map { entry ->
-                ExampleBox.NAME { add(codeText(entry.call), paragraph().apply { textContent = entry.value }) }
+                ExampleBox.NAME {
+                    add(HtmlTagName.code { ink(); textContent = entry.call }, HtmlTagName.p { textContent = entry.value })
+                }
             }
             block.body.append(Grid.NAME { show(240); add(*cards.toTypedArray()) })
             body.append(block.root)
         }
-
-        binder.apply(Langs.EN)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val translations = translations ?: return
-        val current = translations[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
     }
 }

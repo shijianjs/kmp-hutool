@@ -13,7 +13,8 @@ import io.github.shijianjs.kmphutool.demo.page.ResultPage
 import io.github.shijianjs.kmphutool.demo.page.ResultRow
 import io.github.shijianjs.kmphutool.demo.page.ResultSection
 import io.github.shijianjs.kmphutool.demo.page.ResultTexts
-import io.github.shijianjs.kmphutool.demo.page.resultTexts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string this page shows, and the calls behind them. */
 internal class HashesPage : ResultPage() {
@@ -52,6 +53,7 @@ internal class HashesPage : ResultPage() {
             ResultRow("CityHash.hash64(\"kmp-hutool\")", CityHash.hash64("kmp-hutool".encodeToByteArray()).toString()),
         )
         private val english: ResultTexts = ResultTexts(
+            i18nLang = Langs.EN,
             title = "Hashes and signing",
             summary = "SM3, HOTP, request signing and a bloom filter — the cryptographic surface of the port, all " +
                 "computed in the browser.",
@@ -75,6 +77,7 @@ internal class HashesPage : ResultPage() {
             ),
         )
         private val chinese: ResultTexts = ResultTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "摘要与签名",
             summary = "SM3、HOTP、请求签名与布隆过滤器 —— 这个移植版本的加密面，全在浏览器里算。",
             sections = listOf(
@@ -96,6 +99,6 @@ internal class HashesPage : ResultPage() {
                 ),
             ),
         )
-        private val hashesTexts = resultTexts(english, chinese)
+        private val hashesTexts: Translations<ResultTexts> = Translations(english, chinese)
     }
 }
