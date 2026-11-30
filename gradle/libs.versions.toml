@@ -16,7 +16,7 @@ detekt = "2.0.0-alpha.6"
 maven-publish = "0.37.0"
 
 # JetBrains Kotlin/JS type wrappers.
-kotlin-wrappers = "2026.11.2"
+kotlin-wrappers = "2026.11.4"
 
 # ktjs siblings from this account, consumed as SNAPSHOTs from `mavenLocal` while the
 # kit and its consumers are changed together. `ktjs-docusaurus` is the docs wrapper,
