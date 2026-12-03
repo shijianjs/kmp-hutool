@@ -28,10 +28,12 @@ kotlin {
     // test executable or a framework needs the host toolchain, so non-host test tasks are disabled
     // below rather than declared away: a Windows checkout still proves the code compiles for Linux,
     // Apple and Android, and CI on each OS runs the tests for its own target.
+    //
+    // `macosX64` is gone: Kotlin 2.5 turned the x64 Apple targets (macosX64/tvosX64/watchosX64) into
+    // an error, so there is no way to declare it. Apple coverage is macosArm64 + the iOS targets.
     linuxX64()
     linuxArm64()
     mingwX64()
-    macosX64()
     macosArm64()
     iosX64()
     iosArm64()
@@ -63,11 +65,12 @@ val runnableNativeTargets: Set<String> = when {
     HostManager.hostIsMingw -> setOf("mingwX64")
     HostManager.hostIsLinux -> setOf("linuxX64")
     HostManager.hostIsMac -> {
-        // Intel and Apple silicon Macs can each run only their own tests: the simulator binaries are
-        // arch-specific, and an iOS device target has no test runner at all.
+        // Each Mac can run only its own tests: the simulator binaries are arch-specific, and an iOS
+        // device target has no test runner at all. `macosX64` no longer exists in Kotlin 2.5, so an
+        // Intel host can only run the x64 iOS simulator suite.
         val armHost = System.getProperty("os.arch").contains("aarch64") ||
             System.getProperty("os.arch").contains("arm64")
-        if (armHost) setOf("macosArm64", "iosSimulatorArm64") else setOf("macosX64", "iosX64")
+        if (armHost) setOf("macosArm64", "iosSimulatorArm64") else setOf("iosX64")
     }
     else -> emptySet()
 }

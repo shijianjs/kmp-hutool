@@ -7,7 +7,7 @@ title: Getting started
 
 ## Requirements
 
-- Kotlin 2.2 or newer for the consuming project (the library is authored with Kotlin 2.4.21).
+- Kotlin 2.5.0 or newer for the consuming project: the klib is produced by the Kotlin 2.5 compiler.
 - One of the published targets: `jvm`, `js` (IR), `wasmJs`.
 - Tests are written with `kotlin("test")`, so the same suite runs on every target.
 

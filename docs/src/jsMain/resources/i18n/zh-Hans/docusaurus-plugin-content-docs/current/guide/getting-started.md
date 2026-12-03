@@ -7,7 +7,7 @@ title: 快速开始
 
 ## 环境要求
 
-- 使用方项目的 Kotlin 版本 2.2 以上（本库用 Kotlin 2.4.21 开发）。
+- 使用方项目的 Kotlin 版本 2.5.0 以上（klib 由 Kotlin 2.5 编译器产出）。
 - 已发布的目标平台：`jvm`、`js`（IR）、`wasmJs`。
 - 测试用 `kotlin("test")`，同一套用例在各目标上都能跑。
 
