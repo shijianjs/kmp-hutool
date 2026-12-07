@@ -67,7 +67,7 @@ fun docusaurusConfig(): Config = unsafeJso {
     tagline = "Hutool's utilities, ported to Kotlin Multiplatform"
     url = SITE_URL
     baseUrl = SITE_BASE_URL
-    favicon = "img/kmp-hutool-logo.png"
+    favicon = "img/kmp-hutool-logo.svg"
     // The generated client module: it loads the kit's browser bundle after hydration and places the
     // desktop TOC's collapse toggle. Docusaurus does not discover it on its own.
     clientModules = arrayOf("./client-module.mjs")
@@ -124,7 +124,7 @@ fun docusaurusConfig(): Config = unsafeJso {
         navbar = unsafeJso {
             title = "kmp-hutool"
             logo = unsafeJso<NavbarLogo> {
-                src = "img/kmp-hutool-logo.png"
+                src = "img/kmp-hutool-logo.svg"
                 width = StringOrDouble(32.0)
                 height = StringOrDouble(32.0)
             }
