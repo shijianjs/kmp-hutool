@@ -16,14 +16,14 @@ detekt = "2.0.0-alpha.7"
 maven-publish = "0.37.0"
 
 # JetBrains Kotlin/JS type wrappers.
-kotlin-wrappers = "2026.11.4"
+kotlin-wrappers = "2026.12.0"
 
 # ktjs siblings from this account, consumed as SNAPSHOTs from `mavenLocal` while the
 # kit and its consumers are changed together. `ktjs-docusaurus` is the docs wrapper,
 # `ktjs-docusaurus-kit` the toolbox whose home sections the landing page uses.
 ktjs-docusaurus = "3.10.2-kt.3"
-ktjs-docusaurus-kit = "0.1.1"
-ktjs-demo-kit = "0.1.0"
+ktjs-docusaurus-kit = "0.1.1-SNAPSHOT"
+ktjs-demo-kit = "0.1.0-SNAPSHOT"
 
 # Kotlinx libraries the core module shares with the rest of the kmp ecosystem.
 serialization = "1.13.0"
@@ -43,10 +43,10 @@ kotlin-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", vers
 
 ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref = "ktjs-docusaurus" }
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
-ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit-js", version.ref = "ktjs-demo-kit" }
+ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit", version.ref = "ktjs-demo-kit" }
 # The kit's browser half is a klib resource, not a type anyone compiles against:
 # resolved with `@klib` from the `-js` coordinate, which the catalog cannot express.
-ktjs-docusaurus-kit-js = { module = "io.github.shijianjs:ktjs-docusaurus-kit-js", version.ref = "ktjs-docusaurus-kit" }
+ktjs-docusaurus-kit-js = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
 
 serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
