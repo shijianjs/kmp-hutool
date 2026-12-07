@@ -23,7 +23,7 @@ kotlin-wrappers = "2026.12.0"
 # `ktjs-docusaurus-kit` the toolbox whose home sections the landing page uses.
 ktjs-docusaurus = "3.10.2-kt.3"
 ktjs-docusaurus-kit = "0.1.1-SNAPSHOT"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
+ktjs-demo-kit = "0.1.0"
 
 # Kotlinx libraries the core module shares with the rest of the kmp ecosystem.
 serialization = "1.13.0"
