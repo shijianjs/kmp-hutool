@@ -28,6 +28,12 @@ kotlin {
             // The Node-safe half of the kit: the landing page tags are markup, but `TocToggle`
             // (the desktop table of contents' collapse button) is code the client module calls.
             implementation(libs.ktjs.docusaurus.kit)
+
+            // The mermaid theme is resolved *by name* from the generated configuration, so npm has
+            // to install it next to the site: no Kotlin code imports it, and the wrapper does not
+            // bring it along. Version is the upstream `@docusaurus/*` lockstep anchor, kept on the
+            // wrapper's line by the catalog.
+            npm("@docusaurus/theme-mermaid", libs.versions.docusaurus.get())
         }
     }
 }
