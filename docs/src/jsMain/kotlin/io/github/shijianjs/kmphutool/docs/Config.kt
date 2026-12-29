@@ -15,6 +15,8 @@ import io.github.shijianjs.ktjs.docusaurus.plugins.themeclassic.ThemeClassicOpti
 import io.github.shijianjs.ktjs.docusaurus.presets.BlogOptionsOrFalse
 import io.github.shijianjs.ktjs.docusaurus.presets.DocsOptionsOrFalse
 import io.github.shijianjs.ktjs.docusaurus.presets.classicPreset
+import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarCategoryLink
+import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarCategoryLinkTypes
 import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarItem
 import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarItemTypes
 import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarsConfig
@@ -211,6 +213,14 @@ fun sidebars(): SidebarsConfig = unsafeJso<Sidebars> {
         unsafeJso {
             type = SidebarItemTypes.category
             label = "Guide"
+            collapsed = false
+            // Every category links to a page Docusaurus generates from the docs below it, so the label
+            // is clickable and the section needs no hand-written index doc. The slug is spelled out
+            // because the default is derived from the label, which is translated.
+            link = unsafeJso<SidebarCategoryLink> {
+                type = SidebarCategoryLinkTypes.generatedIndex
+                slug = "category/guide"
+            }
             items = arrayOf(
                 unsafeJso<SidebarItem> {
                     type = SidebarItemTypes.doc
@@ -237,6 +247,11 @@ fun sidebars(): SidebarsConfig = unsafeJso<Sidebars> {
         unsafeJso {
             type = SidebarItemTypes.category
             label = "Modules"
+            collapsed = false
+            link = unsafeJso<SidebarCategoryLink> {
+                type = SidebarCategoryLinkTypes.generatedIndex
+                slug = "category/modules"
+            }
             items = arrayOf(
                 unsafeJso<SidebarItem> {
                     type = SidebarItemTypes.doc
