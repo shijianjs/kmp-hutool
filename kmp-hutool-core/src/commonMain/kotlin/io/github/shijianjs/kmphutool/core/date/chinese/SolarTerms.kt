@@ -103,7 +103,7 @@ object SolarTerms {
     }
 
     /** The solar term that falls on [date], or an empty string. */
-    fun getTerm(date: LocalDate): String = getTermInternal(date.year, date.monthNumber, date.dayOfMonth)
+    fun getTerm(date: LocalDate): String = getTermInternal(date.year, (date.month.ordinal + 1), date.day)
 
     /** The solar term that falls on [year]-[month]-[day], or an empty string. */
     fun getTerm(year: Int, month: Int, day: Int): String = getTerm(LocalDate(year, month, day))

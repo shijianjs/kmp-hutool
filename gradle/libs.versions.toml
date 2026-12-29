@@ -27,7 +27,7 @@ ktjs-demo-kit = "0.2.0"
 
 # Kotlinx libraries the core module shares with the rest of the kmp ecosystem.
 serialization = "1.13.0"
-datetime = "0.8.0"
+datetime = "0.9.1"
 
 # ktjs-docusaurus's Gradle plugin: its own `-kt.N` revision.
 ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1"

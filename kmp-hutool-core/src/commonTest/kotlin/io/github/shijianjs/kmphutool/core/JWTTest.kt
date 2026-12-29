@@ -7,7 +7,7 @@ import io.github.shijianjs.kmphutool.core.jwt.JWTUtil
 import io.github.shijianjs.kmphutool.core.jwt.JWTValidator
 import io.github.shijianjs.kmphutool.core.jwt.RegisteredPayload
 import io.github.shijianjs.kmphutool.core.jwt.signers.JWTSigner
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

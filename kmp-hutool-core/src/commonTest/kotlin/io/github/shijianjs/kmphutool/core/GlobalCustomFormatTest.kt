@@ -1,7 +1,7 @@
 package io.github.shijianjs.kmphutool.core
 
 import io.github.shijianjs.kmphutool.core.date.format.GlobalCustomFormat
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

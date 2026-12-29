@@ -7,7 +7,7 @@ import io.github.shijianjs.kmphutool.core.jwt.signers.JWTSigner
 import io.github.shijianjs.kmphutool.core.jwt.signers.NoneJWTSigner
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * JSON Web Token builder and parser.

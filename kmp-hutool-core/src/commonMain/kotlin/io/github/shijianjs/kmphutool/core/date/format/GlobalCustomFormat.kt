@@ -1,6 +1,6 @@
 package io.github.shijianjs.kmphutool.core.date.format
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * Registry for custom pseudo-patterns such as `#sss` (Unix seconds) and `#SSS` (epoch millis).

@@ -19,7 +19,7 @@ object Zodiac {
     private val CHINESE_ZODIACS = arrayOf("鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪")
 
     /** The sign for [date]. */
-    fun getZodiac(date: LocalDate): String = getZodiac(date.monthNumber, date.dayOfMonth)
+    fun getZodiac(date: LocalDate): String = getZodiac((date.month.ordinal + 1), date.day)
 
     /** The sign for a 0-based [month] and [day]. */
     fun getZodiac(month: Month, day: Int): String = getZodiac(month.getValue(), day)

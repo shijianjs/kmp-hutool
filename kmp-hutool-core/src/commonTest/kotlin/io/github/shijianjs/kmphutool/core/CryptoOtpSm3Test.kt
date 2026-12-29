@@ -3,7 +3,7 @@ package io.github.shijianjs.kmphutool.core
 import io.github.shijianjs.kmphutool.core.crypto.digest.SM3
 import io.github.shijianjs.kmphutool.core.crypto.digest.otp.HOTP
 import io.github.shijianjs.kmphutool.core.crypto.digest.otp.TOTP
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

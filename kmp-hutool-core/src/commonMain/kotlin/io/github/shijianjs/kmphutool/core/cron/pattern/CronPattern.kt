@@ -2,7 +2,7 @@ package io.github.shijianjs.kmphutool.core.cron.pattern
 
 import io.github.shijianjs.kmphutool.core.cron.pattern.matcher.PatternMatcher
 import io.github.shijianjs.kmphutool.core.cron.pattern.parser.PatternParser
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -25,8 +25,8 @@ class CronPattern(val pattern: String) {
             if (isMatchSecond) dateTime.second else 0,
             dateTime.minute,
             dateTime.hour,
-            dateTime.dayOfMonth,
-            dateTime.monthNumber,
+            dateTime.day,
+            (dateTime.month.ordinal + 1),
             dayOfWeekBase0(dateTime),
             dateTime.year,
         )
