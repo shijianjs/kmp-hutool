@@ -41,8 +41,8 @@ internal open class ResultPage : DemoPage() {
 
         translations.current.sections.forEachIndexed { index, section ->
             val block = SectionBlock.NAME { show(section.title, section.hint) }
-            translations.bind(block.heading) { it.sections[index].title }
-            translations.bind(block.hint) { it.sections[index].hint }
+            translations.bind(block.heading) { textContent = it.sections[index].title }
+            translations.bind(block.hint) { textContent = it.sections[index].hint }
             // One card per call, laid out by the grid: a call and its value are two lines of the same
             // box, so the eye reads pairs instead of two columns that happen to line up.
             val cards = section.rows.map { entry ->
