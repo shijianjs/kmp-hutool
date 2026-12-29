@@ -1,6 +1,6 @@
 package io.github.shijianjs.kmphutool.core.jwt
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * Registered JWT payload claims and their fluent setters.

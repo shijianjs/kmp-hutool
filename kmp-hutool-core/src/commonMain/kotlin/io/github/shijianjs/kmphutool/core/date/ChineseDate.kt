@@ -36,8 +36,8 @@ class ChineseDate {
     /** Builds from a Gregorian date. */
     constructor(localDate: LocalDate) {
         gyear = localDate.year
-        gmonthBase1 = localDate.monthNumber
-        gday = localDate.dayOfMonth
+        gmonthBase1 = (localDate.month.ordinal + 1)
+        gday = localDate.day
 
         var offset = (localDate.toEpochDays() - LunarInfo.BASE_DAY).toInt()
         var iYear = LunarInfo.BASE_YEAR
@@ -86,8 +86,8 @@ class ChineseDate {
         year = chineseYear
         val gregorian = lunarToSolar(chineseYear, chineseMonth, chineseDay, leap)
         gyear = gregorian?.year ?: -1
-        gmonthBase1 = gregorian?.monthNumber ?: -1
-        gday = gregorian?.dayOfMonth ?: -1
+        gmonthBase1 = (gregorian?.month?.let { it.ordinal + 1 } ?: -1) ?: -1
+        gday = gregorian?.day ?: -1
     }
 
     fun getChineseYear(): Int = year

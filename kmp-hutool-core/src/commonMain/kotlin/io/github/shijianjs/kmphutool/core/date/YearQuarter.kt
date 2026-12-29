@@ -89,7 +89,7 @@ data class YearQuarter(val year: Int, val quarter: Quarter) : Comparable<YearQua
         fun of(year: Int, quarter: Quarter): YearQuarter = YearQuarter(year, quarter)
 
         /** The quarter containing [date]. */
-        fun of(date: LocalDate): YearQuarter = YearQuarter(date.year, Quarter.fromMonth(date.monthNumber))
+        fun of(date: LocalDate): YearQuarter = YearQuarter(date.year, Quarter.fromMonth((date.month.ordinal + 1)))
 
         private fun floorDiv(x: Long, y: Long): Long {
             val q = x / y

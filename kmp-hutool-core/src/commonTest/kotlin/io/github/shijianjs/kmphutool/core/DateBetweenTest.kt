@@ -3,7 +3,7 @@ package io.github.shijianjs.kmphutool.core
 import io.github.shijianjs.kmphutool.core.date.BetweenFormatter
 import io.github.shijianjs.kmphutool.core.date.DateBetween
 import io.github.shijianjs.kmphutool.core.date.DateUnit
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant

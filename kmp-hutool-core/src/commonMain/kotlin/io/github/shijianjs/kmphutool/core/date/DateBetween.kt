@@ -1,6 +1,6 @@
 package io.github.shijianjs.kmphutool.core.date
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -39,9 +39,9 @@ class DateBetween(begin: Instant, end: Instant, isAbs: Boolean = true) {
     fun betweenMonth(isReset: Boolean): Long {
         val b = begin.toLocalDateTime(TimeZone.UTC)
         val e = end.toLocalDateTime(TimeZone.UTC)
-        var result = ((e.year - b.year) * 12 + (e.monthNumber - b.monthNumber)).toLong()
+        var result = ((e.year - b.year) * 12 + ((e.month.ordinal + 1) - (b.month.ordinal + 1))).toLong()
         if (!isReset) {
-            val shifted = e.withYearMonth(b.year, b.monthNumber)
+            val shifted = e.withYearMonth(b.year, (b.month.ordinal + 1))
             if (shifted < b) result -= 1
         }
         return result
@@ -53,15 +53,15 @@ class DateBetween(begin: Instant, end: Instant, isAbs: Boolean = true) {
         val e = end.toLocalDateTime(TimeZone.UTC)
         var result = (e.year - b.year).toLong()
         if (!isReset) {
-            if (b.monthNumber < e.monthNumber) return result
-            if (b.monthNumber > e.monthNumber) return result - 1
-            if (b.monthNumber == 2 && isLastDayOfMonth(b) && isLastDayOfMonth(e)) {
+            if ((b.month.ordinal + 1) < (e.month.ordinal + 1)) return result
+            if ((b.month.ordinal + 1) > (e.month.ordinal + 1)) return result - 1
+            if ((b.month.ordinal + 1) == 2 && isLastDayOfMonth(b) && isLastDayOfMonth(e)) {
                 // Both are the last day of February: treat the months as equal.
-                val shifted = e.withYearMonth(b.year, b.monthNumber, day = 1)
+                val shifted = e.withYearMonth(b.year, (b.month.ordinal + 1), day = 1)
                 if (shifted < b.withDay(1)) result -= 1
                 return result
             }
-            val shifted = e.withYearMonth(b.year, b.monthNumber)
+            val shifted = e.withYearMonth(b.year, (b.month.ordinal + 1))
             if (shifted < b) result -= 1
         }
         return result
@@ -75,18 +75,18 @@ class DateBetween(begin: Instant, end: Instant, isAbs: Boolean = true) {
 
     override fun toString(): String = toString(BetweenFormatter.Level.MILLISECOND)
 
-    private fun LocalDateTime.withYearMonth(year: Int, month: Int, day: Int = dayOfMonth): LocalDateTime {
-        val safeDay = minOf(day, LocalDate(year, month, 1).let { daysIn(it.year, it.monthNumber) })
+    private fun LocalDateTime.withYearMonth(year: Int, month: Int, day: Int = this.day): LocalDateTime {
+        val safeDay = minOf(day, LocalDate(year, month, 1).let { daysIn(it.year, (it.month.ordinal + 1)) })
         return LocalDateTime(year, month, safeDay, hour, minute, second, nanosecond)
     }
 
     private fun LocalDateTime.withDay(day: Int): LocalDateTime {
-        val safeDay = minOf(day, daysIn(year, monthNumber))
-        return LocalDateTime(year, monthNumber, safeDay, hour, minute, second, nanosecond)
+        val safeDay = minOf(day, daysIn(year, month.ordinal + 1))
+        return LocalDateTime(year, month.ordinal + 1, safeDay, hour, minute, second, nanosecond)
     }
 
     private fun isLastDayOfMonth(dateTime: LocalDateTime): Boolean =
-        dateTime.dayOfMonth == daysIn(dateTime.year, dateTime.monthNumber)
+        dateTime.day == daysIn(dateTime.year, (dateTime.month.ordinal + 1))
 
     private fun daysIn(year: Int, month: Int): Int = when (month) {
         1, 3, 5, 7, 8, 10, 12 -> 31

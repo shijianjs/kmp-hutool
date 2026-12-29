@@ -3,7 +3,7 @@ package io.github.shijianjs.kmphutool.core.crypto.digest.otp
 import io.github.shijianjs.kmphutool.core.crypto.digest.HmacAlgorithm
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * Time-based one-time passwords (RFC 6238).
