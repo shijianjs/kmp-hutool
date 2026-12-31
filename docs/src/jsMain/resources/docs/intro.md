@@ -19,7 +19,7 @@ browser, on Node.js, and on desktop, iOS, Android or Linux binaries.
 | WebAssembly (wasmJs) | Node.js tests |
 | `linuxX64`, `linuxArm64` | klib compiled from any host, tests run on Linux CI |
 | `mingwX64` | tests run on Windows CI |
-| `macosX64`, `macosArm64`, `iosX64`, `iosArm64`, `iosSimulatorArm64` | klib compiled from any host, tests run on macOS CI |
+| `macosArm64`, `iosX64`, `iosArm64`, `iosSimulatorArm64` | klib compiled from any host, tests run on macOS CI |
 
 Every target is declared in `kmp-hutool-core/build.gradle.kts`, so a checkout on one OS still compiles
 the klibs for the others and surfaces a portability mistake early. A native test executable can only

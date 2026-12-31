@@ -5,8 +5,8 @@ sidebar_label: 生态
 
 # 生态与可选依赖
 
-`kmp-hutool-core` 有意只保留**一个硬依赖**——`kotlinx-datetime`——其他能力全部交给 Kotlin 多平台官方生态。
-用到哪项能力再加对应库，任何一项都不会被传递依赖进来。
+`kmp-hutool-core` 有意只保留**少量硬依赖**——`kotlinx-datetime`（日期类型）与 `kotlinx-serialization-json`
+（JSON 值模型）——其他能力全部交给 Kotlin 多平台官方生态。用到哪项能力再加对应库，其它库都不会被传递依赖进来。
 
 这是 Hutool「一个大 jar 全包」模式在 KMP 下的对应做法：Hutool 自己实现的 JVM 模块
 （`hutool-io`、`hutool-json`、`hutool-http` 等）在 Kotlin 生态里都已有成熟的多平台库，
@@ -23,7 +23,7 @@ flowchart LR
         H6["hutool-cache"]
         H7["hutool-poi / captcha / system"]
     end
-    H1 --> L1["kotlinx-datetime<br/>唯一必需的依赖"]
+    H1 --> L1["kotlinx-datetime<br/>+ kotlinx-serialization-json<br/>必需的依赖"]
     H2 --> L2["kotlinx-io"]
     H3 --> L3["kotlinx-serialization"]
     H4 --> L4["Ktor client"]
@@ -36,7 +36,7 @@ flowchart LR
 
 | Hutool 模块 / 能力 | 推荐 KMP 库 | 性质 | 说明 |
 | --- | --- | --- | --- |
-| `hutool-core` 日期时间工具 | [`kotlinx-datetime`](https://github.com/Kotlin/kotlinx-datetime) | **必需** | `kmp-hutool-core` 唯一依赖。`DateUtil`/`DateTime` 不做移植，请用 `LocalDateTime`/`Instant`/`TimeZone`。 |
+| `hutool-core` 日期时间工具 | [`kotlinx-datetime`](https://github.com/Kotlin/kotlinx-datetime) | **必需** | `kmp-hutool-core` 自带依赖。`DateUtil`/`DateTime` 不做移植，请用 `LocalDateTime`/`Instant`/`TimeZone`。 |
 | `hutool-io`（`FileUtil`、流、`IoUtil`） | [`kotlinx-io`](https://github.com/Kotlin/kotlinx-io) | 可选 | 跨 JVM/JS/Native 的 buffer、source、sink；本项目的 `io` 包全部排除。 |
 | `hutool-json`、`hutool-setting` 解析 | [`kotlinx-serialization`](https://github.com/Kotlin/kotlinx.serialization) | 可选 | 编译期序列化器，覆盖 JSON、类 properties 格式与自定义格式。 |
 | `hutool-http`、`hutool-socket` | [`Ktor`](https://github.com/ktorio/ktor) 客户端 | 可选 | 各平台 HTTP 引擎，也覆盖 WebSocket 与服务端引擎。 |
@@ -61,6 +61,6 @@ commonMain.dependencies {
 
 - 不重新实现 JSON 解析、HTTP 客户端、文件系统或调度器——它们属于上面的库，且保持可选。
 - 不暴露 `Charset`、`java.io`、`java.lang.reflect` 这类 JVM 专属签名，否则会给每个使用方强加平台依赖。
-- 不把重依赖悄悄带进依赖图：除 `kotlinx-datetime` 外，其它都必须显式添加。
+- 不把重依赖悄悄带进依赖图：除 `kotlinx-datetime` 与 `kotlinx-serialization-json` 外，其它都必须显式添加。
 
 排除规则见[设计取舍](./design.md)，逐类状态与排除理由见[覆盖率](./coverage.md)。

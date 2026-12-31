@@ -5,9 +5,10 @@ sidebar_label: Ecosystem
 
 # Ecosystem & optional dependencies
 
-`kmp-hutool-core` deliberately keeps a **single hard dependency** — `kotlinx-datetime` — and leaves every
-other capability to the official Kotlin Multiplatform ecosystem. Add a library only when you actually
-use that capability; nothing here is pulled in transitively.
+`kmp-hutool-core` deliberately keeps a **small hard dependency set** — `kotlinx-datetime` for date
+types and `kotlinx-serialization-json` for the JSON value model — and leaves every other capability
+to the official Kotlin Multiplatform ecosystem. Add a library only when you actually use that
+capability; nothing else here is pulled in transitively.
 
 This is the KMP counterpart of Hutool's "one jar, everything inside" model: the JVM modules that
 Hutool implements itself (`hutool-io`, `hutool-json`, `hutool-http`, …) are already mature,
@@ -25,7 +26,7 @@ flowchart LR
         H6["hutool-cache"]
         H7["hutool-poi / captcha / system"]
     end
-    H1 --> L1["kotlinx-datetime<br/>the only required dependency"]
+    H1 --> L1["kotlinx-datetime<br/>+ kotlinx-serialization-json<br/>the required dependencies"]
     H2 --> L2["kotlinx-io"]
     H3 --> L3["kotlinx-serialization"]
     H4 --> L4["Ktor client"]
@@ -38,7 +39,7 @@ flowchart LR
 
 | Hutool module / feature | Recommended KMP library | Nature | Notes |
 | --- | --- | --- | --- |
-| `hutool-core` date/time helpers | [`kotlinx-datetime`](https://github.com/Kotlin/kotlinx-datetime) | **required** | The only dependency of `kmp-hutool-core`. `DateUtil`/`DateTime` are not ported; use `LocalDateTime`/`Instant`/`TimeZone`. |
+| `hutool-core` date/time helpers | [`kotlinx-datetime`](https://github.com/Kotlin/kotlinx-datetime) | **required** | Bundled by `kmp-hutool-core`. `DateUtil`/`DateTime` are not ported; use `LocalDateTime`/`Instant`/`TimeZone`. |
 | `hutool-io` (`FileUtil`, streams, `IoUtil`) | [`kotlinx-io`](https://github.com/Kotlin/kotlinx-io) | optional | Buffers, sources and sinks across JVM/JS/Native. The `io` packages are excluded from this port. |
 | `hutool-json`, `hutool-setting` parsing | [`kotlinx-serialization`](https://github.com/Kotlin/kotlinx.serialization) | optional | Compile-time serializers for JSON, properties-like formats and custom formats. |
 | `hutool-http`, `hutool-socket` | [`Ktor`](https://github.com/ktorio/ktor) client | optional | HTTP engines per platform; also covers WebSocket and server-side engines. |
@@ -65,8 +66,8 @@ commonMain.dependencies {
   libraries above and stay optional.
 - It does not expose JVM-only signatures (`Charset`, `java.io`, `java.lang.reflect`) that would force a
   platform-specific dependency on every consumer.
-- It does not silently pull a heavy dependency into your graph: everything except
-  `kotlinx-datetime` must be added explicitly.
+- It does not silently pull a heavy dependency into your graph: everything except `kotlinx-datetime`
+  and `kotlinx-serialization-json` must be added explicitly.
 
 See [Design decisions](./design.md) for the exclusion rules and [Coverage](./coverage.md) for the
 per-class status, including the reason each excluded class was left out.

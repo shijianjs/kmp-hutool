@@ -16,7 +16,7 @@ title: 简介
 | WebAssembly（wasmJs） | Node.js 测试 |
 | `linuxX64`、`linuxArm64` | 任意宿主都能编 klib，测试在 Linux CI 跑 |
 | `mingwX64` | 测试在 Windows CI 跑 |
-| `macosX64`、`macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64` | 任意宿主都能编 klib，测试在 macOS CI 跑 |
+| `macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64` | 任意宿主都能编 klib，测试在 macOS CI 跑 |
 
 所有目标都在 `kmp-hutool-core/build.gradle.kts` 里声明，因此随便哪台机器检出都会顺带编译其他平台的 klib，可移植性问题能早暴露。原生测试二进制只能在同族宿主上链接和运行，所以构建脚本会禁用非宿主测试，由各 OS 的 CI 任务跑自己的那套。
 

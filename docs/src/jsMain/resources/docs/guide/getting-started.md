@@ -69,8 +69,9 @@ val code = "42".toIntOrNull() ?: 0
 
 ## Optional dependencies
 
-`kmp-hutool-core` depends only on `kotlinx-datetime`, and only for date types. Everything outside the
-core (JSON, HTTP, crypto, database, POI, ...) is **not** bundled. When a feature needs a package from
+`kmp-hutool-core` depends on `kotlinx-datetime` for date types and `kotlinx-serialization-json` for
+its JSON value model. Everything outside the core (HTTP, crypto, database, POI, ...) is **not**
+bundled. When a feature needs a package from
 the kotlinx family or another Kotlin Multiplatform library, you add that package yourself; nothing in
 `commonMain` pulls it in transitively. The [module page](../modules/core.md) lists what each area
 needs when an optional dependency becomes necessary.

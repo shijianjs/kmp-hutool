@@ -66,7 +66,7 @@ val code = "42".toIntOrNull() ?: 0
 
 ## 可选依赖
 
-`kmp-hutool-core` 只依赖 `kotlinx-datetime`，且只用于日期类型。核心之外的大块功能（JSON、HTTP、加密、数据库、POI……）**不打进本库**：某个功能需要 kotlinx 系列或其它 KMP 包时，由使用方自己加依赖，`commonMain` 不会隐式传递。哪些区域将来需要哪个包，见[模块页](../modules/core.md)。
+`kmp-hutool-core` 依赖 `kotlinx-datetime`（日期类型）与 `kotlinx-serialization-json`（JSON 值模型）。核心之外的大块功能（HTTP、加密、数据库、POI……）**不打进本库**：某个功能需要 kotlinx 系列或其它 KMP 包时，由使用方自己加依赖，`commonMain` 不会隐式传递。哪些区域将来需要哪个包，见[模块页](../modules/core.md)。
 
 ## 从源码构建
 

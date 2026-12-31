@@ -4,7 +4,7 @@
 
 ## 项目结构
 
-- `kmp-hutool-core`：唯一发布模块，`commonMain` 实现，target 为 `jvm`、`js`、`wasmJs` 以及全套 Kotlin/Native（`linuxX64`、`linuxArm64`、`mingwX64`、`macosX64`、`macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64`）。版本 `kmp-hutool.version`（当前 `5.8.48-kt.1`），group `io.github.shijianjs`。
+- `kmp-hutool-core`：唯一发布模块，`commonMain` 实现，target 为 `jvm`、`js`、`wasmJs` 以及全套 Kotlin/Native（`linuxX64`、`linuxArm64`、`mingwX64`、`macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64`；Kotlin 2.5 已移除 `macosX64`）。版本 `kmp-hutool.version`（当前 `5.8.48-kt.1`），group `io.github.shijianjs`。
   - 所有 target 都声明，保证任意宿主都能编译全部 klib；非宿主的 `*Test` 在构建脚本里禁用，由 CI 的 Linux / Windows / macOS 三个任务各跑自己的原生套件。加 target 时同步改 `runnableNativeTargets` 与 `.github/workflows/ci.yml`。
 - `demo`：演示站，外壳（`vaadin-app-layout` 外壳、抽屉菜单、语言与主题切换、路由、页面框架）全部来自
   `ktjs-demo-kit`，本仓只写内容：一页一族工具。发布在 Pages 的 `/demo/`。
@@ -48,7 +48,7 @@ python scripts\hutool_coverage.py                        # 刷新覆盖率与站
 - 包名镜像上游：`io.github.shijianjs.kmphutool.core.<上游子包>`。
 - Kotlin 化改写优先：合并门面、`String` 替代 `CharSequence` 返回、`data class` 值对象、`inline reified` 替代 `Class` 参数、显式 `toXxx` 替代反射。
 - 不移植：反射（`BeanUtil`/`ClassUtil`/注解）、`java.io`/`java.nio`、线程与定时器、AWT/Swing、`javax.tools`、`BigDecimal`、`java.util.stream`、GBK。放弃的类必须写进 `scripts/hutool-exclusions.json` 并给出具体理由。
-- 日期统一用 `kotlinx-datetime`（唯一依赖），不要引入格式化库来复刻 `DateUtil`。
+- 日期统一用 `kotlinx-datetime`，JSON 值模型用 `kotlinx-serialization-json`（二者是核心的两个依赖），不要引入格式化库来复刻 `DateUtil`。
 - 上游行为以本地克隆 `S:\workspace\github\chinabugotech\hutool` 为准；不要抓 GitHub 网页（国内常超时）。
 
 ## 覆盖率与清单

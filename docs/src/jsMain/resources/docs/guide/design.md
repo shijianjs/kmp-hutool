@@ -106,7 +106,7 @@ only on the platform that runs it. What is host-dependent is a *test executable*
 and run only for the host's own family. The build therefore disables foreign `*Test` tasks, and CI
 runs three jobs: Linux (`jvmTest`, `jsTest`, `wasmJsTest`, `linuxX64Test` plus the Pages site),
 Windows (`mingwX64Test`) and macOS (`macosArm64Test` + `iosSimulatorArm64Test` on Apple silicon,
-`macosX64Test` + `iosX64Test` on Intel). That mirrors the official Kotlin Multiplatform CI guidance:
+`iosX64Test` on Intel). That mirrors the official Kotlin Multiplatform CI guidance:
 split by OS, let each runner verify its own native targets.
 
 ## Coverage

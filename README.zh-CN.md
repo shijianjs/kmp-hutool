@@ -18,7 +18,7 @@ Hutool 工具库的 Kotlin Multiplatform 改写版：JVM、JavaScript、WebAssem
 | `js`（Node.js）、`wasmJs`（Node.js） | Linux CI |
 | `linuxX64`、`linuxArm64` | `linuxX64` 在 Linux CI；`linuxArm64` 的 klib 任意宿主可编 |
 | `mingwX64` | Windows CI |
-| `macosX64`、`macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64` | macOS CI（宿主自身架构）；klib 任意宿主可编 |
+| `macosArm64`、`iosX64`、`iosArm64`、`iosSimulatorArm64` | macOS CI（宿主自身架构）；klib 任意宿主可编 |
 
 所有目标都会声明，因此在哪台机器检出都会顺带编译其他平台的 klib，可移植性问题能早暴露。原生测试二进制只能在同族宿主上链接运行，所以构建脚本禁用非宿主测试，由各 OS 的 CI 各跑自己那套。
 
@@ -36,7 +36,7 @@ Hutool 工具库的 Kotlin Multiplatform 改写版：JVM、JavaScript、WebAssem
 | `demo` | — | 浏览器演示页，中英文可切换，发布在 `/demo/` |
 | `docs` | — | 本文档站，由 [ktjs-docusaurus](https://github.com/shijianjs/ktjs-docusaurus) 构建 |
 
-核心只依赖 `kotlinx-datetime`。Hutool 里更大的领域保持可选：某个功能需要 KMP 库时，由使用方自行添加。
+核心依赖 `kotlinx-datetime`（日期类型）与 `kotlinx-serialization-json`（JSON 值模型）。Hutool 里更大的领域保持可选：某个功能需要其它 KMP 库时，由使用方自行添加。
 
 ## 构建
 
