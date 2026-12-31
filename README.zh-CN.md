@@ -55,4 +55,4 @@ python scripts/hutool_coverage.py     # 刷新覆盖率报告
 
 ## 许可
 
-本项目采用 MIT（`LICENSE`）。代码衍生自 Hutool，上游采用 **木兰宽松许可证第 2 版**（Mulan PSL v2）；衍生类保持该许可，`NOTICE` 记录了上游项目、版本与版权。再分发前请阅读[许可证页面](https://shijianjs.github.io/kmp-hutool/zh-Hans/guide/licensing)。
+本项目采用 MIT（`LICENSE`）。代码衍生自 Hutool，上游采用 **木兰宽松许可证第 2 版**（Mulan PSL v2）；衍生类保持该许可，`NOTICE` 记录了上游项目、版本与版权。再分发前请阅读[许可证页面](https://shijianjs.github.io/kmp-hutool/zh-Hans/user-guide/licensing)。

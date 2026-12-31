@@ -1,9 +1,5 @@
 {
-  "sidebar.guide.category.Guide": {
-    "message": "指南",
-    "description": "The label for category 'Guide' in sidebar 'guide'"
-  },
-  "sidebar.guide.category.Modules": {
+  "sidebar.userGuide.category.Modules": {
     "message": "模块",
     "description": "The label for category 'Modules' in sidebar 'guide'"
   }

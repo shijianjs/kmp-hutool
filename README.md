@@ -71,4 +71,4 @@ reproducible.
 This port is MIT licensed (`LICENSE`). It derives from Hutool, which is licensed under the **Mulan
 Permissive Software License v2**; the derived classes stay under that license, and `NOTICE` records
 the upstream project, version and copyright. See
-[the licensing page](https://shijianjs.github.io/kmp-hutool/guide/licensing) before redistributing.
+[the licensing page](https://shijianjs.github.io/kmp-hutool/user-guide/licensing) before redistributing.

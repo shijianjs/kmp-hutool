@@ -391,9 +391,9 @@ def main() -> int:
     )
     print(f"written to {out} and {json_out}")
 
-    site_en = ROOT / "docs/src/jsMain/resources/docs/guide/coverage.md"
+    site_en = ROOT / "docs/src/jsMain/resources/docs/development/coverage.md"
     site_zh = (
-        ROOT / "docs/src/jsMain/resources/i18n/zh-Hans/docusaurus-plugin-content-docs/current/guide/coverage.md"
+        ROOT / "docs/src/jsMain/resources/i18n/zh-Hans/docusaurus-plugin-content-docs/current/development/coverage.md"
     )
     for path, lang in ((site_en, "en"), (site_zh, "zh")):
         path.parent.mkdir(parents=True, exist_ok=True)

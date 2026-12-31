@@ -63,4 +63,4 @@ commonMain.dependencies {
 - 不暴露 `Charset`、`java.io`、`java.lang.reflect` 这类 JVM 专属签名，否则会给每个使用方强加平台依赖。
 - 不把重依赖悄悄带进依赖图：除 `kotlinx-datetime` 与 `kotlinx-serialization-json` 外，其它都必须显式添加。
 
-排除规则见[设计取舍](./design.md)，逐类状态与排除理由见[覆盖率](./coverage.md)。
+排除规则见[设计取舍](../development/design.md)，逐类状态与排除理由见[覆盖率](../development/coverage.md)。

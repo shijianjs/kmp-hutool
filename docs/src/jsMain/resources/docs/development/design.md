@@ -122,4 +122,4 @@ split by OS, let each runner verify its own native targets.
 
 The generated page is the source of truth for numbers; no count is typed by hand.
 
-For the KMP libraries this core is designed to sit next to, see [the ecosystem page](ecosystem.md).
+For the KMP libraries this core is designed to sit next to, see [the ecosystem page](../user-guide/ecosystem.md).

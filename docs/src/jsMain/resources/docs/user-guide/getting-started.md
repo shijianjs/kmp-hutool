@@ -29,17 +29,7 @@ kotlin {
 The version constant lives in `gradle.properties` as `kmp-hutool.version`. A `-kt.N` suffix marks the
 N-th Kotlin rewrite of upstream `5.8.48`; a new upstream version starts a new `5.8.x-kt.1`.
 
-```mermaid
-flowchart LR
-    DEP["implementation(io.github.shijianjs:kmp-hutool-core)"] --> SRC["core.* over commonMain"]
-    SRC --> JVM["jvm: jvmTest"]
-    SRC --> JS["js (IR): jsTest on Node"]
-    SRC --> WASM["wasmJs: wasmJsTest on Node"]
-    SRC --> NAT["native klibs, one per host family<br/>each runner tests its own family"]
-    JVM --> SITE["pagesSite: docs at /, demo at /demo/, Dokka at /api/"]
-    JS --> SITE
-    WASM --> SITE
-```
+
 
 ## First calls
 
@@ -73,18 +63,6 @@ val code = "42".toIntOrNull() ?: 0
 its JSON value model. Everything outside the core (HTTP, crypto, database, POI, ...) is **not**
 bundled. When a feature needs a package from
 the kotlinx family or another Kotlin Multiplatform library, you add that package yourself; nothing in
-`commonMain` pulls it in transitively. The [module page](../modules/core.md) lists what each area
+`commonMain` pulls it in transitively. The [module page](modules/core.md) lists what each area
 needs when an optional dependency becomes necessary.
 
-## Build from source
-
-```bash
-./gradlew :kmp-hutool-core:jvmTest   # unit tests on the JVM
-./gradlew :kmp-hutool-core:jsTest    # the same tests on Node.js
-./gradlew :docs:docusaurusBuild      # this documentation site
-./gradlew pagesSite                  # docs + demo + API, the layout GitHub Pages serves
-```
-
-Mirror configuration for a slow network belongs in **your own** `~/.gradle/init.d/*.gradle.kts` and
-`~/.npmrc`; the repository's build files must keep pointing at the public registries so CI stays
-reproducible. [Design](design.md) explains the layout in more detail.

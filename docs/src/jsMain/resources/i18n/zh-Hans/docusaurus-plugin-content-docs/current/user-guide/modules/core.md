@@ -221,7 +221,7 @@ val custom = SDBMFilter(1_000)         // 单独使用 SDBM 哈希过滤器
 | HTTP | `hutool-http` | 不打进本库；用 Ktor |
 | 加密 | `hutool-crypto` | 算法名与异常在 core；摘要/加解密引擎仍交给平台 |
 | 日志 | `hutool-log` | 不打进本库；在平台日志之上用 `kotlin-logging` |
-| 数据库、POI、Servlet | `hutool-db`、`hutool-poi`、`hutool-extra` | 排除，逐模块理由见[覆盖率页](../guide/coverage.md) |
+| 数据库、POI、Servlet | `hutool-db`、`hutool-poi`、`hutool-extra` | 排除，逐模块理由见[覆盖率页](../../development/coverage.md) |
 
 规则一致：核心不会替使用方加任何依赖。
 

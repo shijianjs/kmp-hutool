@@ -28,17 +28,7 @@ kotlin {
 
 版本号写在 `gradle.properties` 的 `kmp-hutool.version`。`-kt.N` 后缀表示对上游 `5.8.48` 的第 N 次 Kotlin 改写；上游换版本时重新从 `5.8.x-kt.1` 开始。
 
-```mermaid
-flowchart LR
-    DEP["implementation(io.github.shijianjs:kmp-hutool-core)"] --> SRC["commonMain 里的 core.*"]
-    SRC --> JVM["jvm：jvmTest"]
-    SRC --> JS["js（IR）：jsTest 跑在 Node"]
-    SRC --> WASM["wasmJs：wasmJsTest 跑在 Node"]
-    SRC --> NAT["native klib：每个宿主家族各编一份<br/>各 runner 只测自己家族"]
-    JVM --> SITE["pagesSite：文档在 /、demo 在 /demo、Dokka 在 /api"]
-    JS --> SITE
-    WASM --> SITE
-```
+
 
 ## 第一个例子
 
@@ -66,15 +56,5 @@ val code = "42".toIntOrNull() ?: 0
 
 ## 可选依赖
 
-`kmp-hutool-core` 依赖 `kotlinx-datetime`（日期类型）与 `kotlinx-serialization-json`（JSON 值模型）。核心之外的大块功能（HTTP、加密、数据库、POI……）**不打进本库**：某个功能需要 kotlinx 系列或其它 KMP 包时，由使用方自己加依赖，`commonMain` 不会隐式传递。哪些区域将来需要哪个包，见[模块页](../modules/core.md)。
+`kmp-hutool-core` 依赖 `kotlinx-datetime`（日期类型）与 `kotlinx-serialization-json`（JSON 值模型）。核心之外的大块功能（HTTP、加密、数据库、POI……）**不打进本库**：某个功能需要 kotlinx 系列或其它 KMP 包时，由使用方自己加依赖，`commonMain` 不会隐式传递。哪些区域将来需要哪个包，见[模块页](modules/core.md)。
 
-## 从源码构建
-
-```bash
-./gradlew :kmp-hutool-core:jvmTest   # JVM 单元测试
-./gradlew :kmp-hutool-core:jsTest    # 同一套测试在 Node.js 上跑
-./gradlew :docs:docusaurusBuild      # 本文档站
-./gradlew pagesSite                  # 文档 + 演示 + API，GitHub Pages 用的目录结构
-```
-
-网络慢时的镜像配置放在**自己的** `~/.gradle/init.d/*.gradle.kts` 与 `~/.npmrc`，仓库里的构建脚本必须指向公共仓库，保证 CI 可复现。更多说明见[设计](design.md)。

@@ -69,5 +69,5 @@ commonMain.dependencies {
 - It does not silently pull a heavy dependency into your graph: everything except `kotlinx-datetime`
   and `kotlinx-serialization-json` must be added explicitly.
 
-See [Design decisions](./design.md) for the exclusion rules and [Coverage](./coverage.md) for the
+See [Design decisions](../development/design.md) for the exclusion rules and [Coverage](../development/coverage.md) for the
 per-class status, including the reason each excluded class was left out.

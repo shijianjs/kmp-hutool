@@ -54,7 +54,7 @@ python scripts\hutool_coverage.py                        # 刷新覆盖率与站
 ## 覆盖率与清单
 
 - `hutool_inventory.py` 输出 `build/hutool-inventory.json`：1557 个上游 Java 类，每个一项。
-- `hutool_coverage.py` 扫描 `*/src/commonMain/kotlin` 的 `@hutool` 标签，套用排除规则（整模块 + 单类 + "husk" JDK-only 规则），生成 `docs/development/coverage.md`、`build/hutool-coverage.json`，以及文档站的 `guide/coverage.md` 中英文两份。
+- `hutool_coverage.py` 扫描 `*/src/commonMain/kotlin` 的 `@hutool` 标签，套用排除规则（整模块 + 单类 + "husk" JDK-only 规则），生成 `docs/development/coverage.md`、`build/hutool-coverage.json`，以及文档站的 `development/coverage.md` 中英文两份。
 - 统计恒等式：总数 = 已完成 + 明确不做 + 待完成。不要把「暂时没做」记为排除。
 
 ## 文档与演示
@@ -62,7 +62,7 @@ python scripts\hutool_coverage.py                        # 刷新覆盖率与站
 - 新增/修改页面时同时更新 `i18n/zh-Hans/...` 对应文件；`docs` 的 `onBrokenLinks = throw`，死链会直接让构建失败。
 - 文档站、demo、API 的链接由 `Config.kt` 顶部的 `SITE_URL`/`SITE_BASE_URL`/`DEMO_URL`/`API_URL` 决定，改 Pages 布局要一起改。
 - demo 只用公共 API，不引入 UI 框架；DOM 用 `document.createElement` 构造，禁止拼 HTML 字符串。
-- 许可证：本项目 MIT，上游 Mulan PSL v2。`NOTICE` 与 `guide/licensing` 必须同时保留两份声明。
+- 许可证：本项目 MIT，上游 Mulan PSL v2。`NOTICE` 与 `user-guide/licensing` 必须同时保留两份声明。
 
 ## 本地镜像
 

@@ -236,7 +236,7 @@ val custom = SDBMFilter(1_000)         // one filter with the SDBM hash
 | HTTP | `hutool-http` | not bundled; use Ktor |
 | Crypto | `hutool-crypto` | algorithm names and exceptions are in core; digest/cipher engines stay platform-specific |
 | Logging | `hutool-log` | not bundled; use `kotlin-logging` on top of your platform logger |
-| Database, POI, Servlet | `hutool-db`, `hutool-poi`, `hutool-extra` | excluded; see the [coverage page](../guide/coverage.md) for the per-module reason |
+| Database, POI, Servlet | `hutool-db`, `hutool-poi`, `hutool-extra` | excluded; see the [coverage page](../../development/coverage.md) for the per-module reason |
 
 The rule is the same everywhere: the core never adds a dependency on your behalf.
 
